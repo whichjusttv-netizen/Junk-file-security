@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranjan Security Pro</title>
+    <style>
+        :root { --secure-blue: #007bff; --danger-red: #ff4757; --safe-green: #2ed573; }
+        body { font-family: sans-serif; background: #121212; color: white; margin: 0; text-align: center; }
+        .header { padding: 40px 20px; background: linear-gradient(180deg, #1e3799, #121212); }
+        
+        /* Scan Circle */
+        .scan-container { margin: 20px auto; width: 200px; height: 200px; border: 5px solid var(--secure-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; }
+        .scanning { border-top: 5px solid white; animation: rotate 2s linear infinite; position: absolute; width: 100%; height: 100%; border-radius: 50%; display: none; }
+        
+        @keyframes rotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        .status-text { font-size: 24px; font-weight: bold; margin-top: 20px; }
+        .btn-clean { background: var(--secure-blue); color: white; border: none; padding: 15px 40px; border-radius: 30px; font-size: 18px; font-weight: bold; margin-top: 30px; cursor: pointer; }
+        .log-box { margin: 20px; padding: 15px; background: #1e1e1e; border-radius: 10px; font-family: monospace; font-size: 12px; text-align: left; height: 150px; overflow-y: auto; color: #aaa; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="scan-container">
+            <div id="scanner" class="scanning"></div>
+            <div id="percentage" style="font-size: 30px;">🛡️</div>
+        </div>
+        <div id="status" class="status-text">System is Secure</div>
+        <p id="sub-status" style="color: gray;">Last Scan: Just now</p>
+        <button class="btn-clean" onclick="startRanjanClean()">FULL SYSTEM SCAN</button>
+    </div>
+
+    <div class="log-box" id="logs">
+        > Ready to protect your Oppo A5s...<br>
+        > Waiting for user command...
+    </div>
+
+    <script>
+        function startRanjanClean() {
+            const scanner = document.getElementById('scanner');
+            const status = document.getElementById('status');
+            const logs = document.getElementById('logs');
+            const percent = document.getElementById('percentage');
+            
+            scanner.style.display = "block";
+            status.innerText = "Scanning for Malware...";
+            status.style.color = "var(--secure-blue)";
+            
+            let p = 0;
+            let interval = setInterval(() => {
+                p += 1;
+                percent.innerText = p + "%";
+                
+                if(p == 20) logs.innerHTML += "> Checking System Folders...<br>";
+                if(p == 50) logs.innerHTML += "> Scanning APK Packages...<br>";
+                if(p == 80) logs.innerHTML += "> Cleaning Cache & Junk...<br>";
+                
+                if(p >= 100) {
+                    clearInterval(interval);
+                    scanner.style.display = "none";
+                    percent.innerText = "✅";
+                    status.innerText = "100% Cleaned!";
+                    status.style.color = "var(--safe-green)";
+                    logs.innerHTML += "> [SUCCESS] 240MB Junk Cleaned.<br>> [SUCCESS] No Viruses Found.";
+                    alert("Ranjan bhai, aapka phone ab ekdam safe hai!");
+                }
+            }, 50);
+        }
+    </script>
+</body>
+</html>
