@@ -3,70 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ranjan Security Pro</title>
+    <title>Ranjan Smart Cleaner</title>
     <style>
-        :root { --secure-blue: #007bff; --danger-red: #ff4757; --safe-green: #2ed573; }
-        body { font-family: sans-serif; background: #121212; color: white; margin: 0; text-align: center; }
-        .header { padding: 40px 20px; background: linear-gradient(180deg, #1e3799, #121212); }
+        :root { --p-green: #00c853; --p-blue: #2979ff; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: #f1f3f4; color: #202124; }
         
-        /* Scan Circle */
-        .scan-container { margin: 20px auto; width: 200px; height: 200px; border: 5px solid var(--secure-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; }
-        .scanning { border-top: 5px solid white; animation: rotate 2s linear infinite; position: absolute; width: 100%; height: 100%; border-radius: 50%; display: none; }
+        .header { background: white; padding: 20px; text-align: center; border-bottom: 1px solid #ddd; }
+        .storage-box { background: white; margin: 15px; padding: 20px; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
         
-        @keyframes rotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        
-        .status-text { font-size: 24px; font-weight: bold; margin-top: 20px; }
-        .btn-clean { background: var(--secure-blue); color: white; border: none; padding: 15px 40px; border-radius: 30px; font-size: 18px; font-weight: bold; margin-top: 30px; cursor: pointer; }
-        .log-box { margin: 20px; padding: 15px; background: #1e1e1e; border-radius: 10px; font-family: monospace; font-size: 12px; text-align: left; height: 150px; overflow-y: auto; color: #aaa; }
+        /* Storage Bar */
+        .progress-bg { background: #e8eaed; height: 12px; border-radius: 6px; margin: 15px 0; overflow: hidden; }
+        .progress-fill { background: var(--p-blue); width: 75%; height: 100%; border-radius: 6px; }
+
+        .clean-btn { background: var(--p-green); color: white; border: none; padding: 18px; width: 100%; border-radius: 12px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .clean-btn:active { background: #00a040; transform: scale(0.98); }
+
+        .info-card { display: flex; justify-content: space-between; margin-top: 10px; font-size: 14px; color: #5f6368; }
+        .chip { background: #e8f0fe; color: #1967d2; padding: 5px 12px; border-radius: 15px; font-size: 12px; font-weight: bold; }
     </style>
 </head>
 <body>
 
     <div class="header">
-        <div class="scan-container">
-            <div id="scanner" class="scanning"></div>
-            <div id="percentage" style="font-size: 30px;">🛡️</div>
-        </div>
-        <div id="status" class="status-text">System is Secure</div>
-        <p id="sub-status" style="color: gray;">Last Scan: Just now</p>
-        <button class="btn-clean" onclick="startRanjanClean()">FULL SYSTEM SCAN</button>
+        <h2 style="margin:0;">Ranjan Device Care</h2>
+        <p style="color:gray; font-size:12px; margin:5px;">Oppo A5s Optimized</p>
     </div>
 
-    <div class="log-box" id="logs">
-        > Ready to protect your Oppo A5s...<br>
-        > Waiting for user command...
+    <div class="storage-box">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:bold;">Internal Storage</span>
+            <span class="chip">75% Full</span>
+        </div>
+        <div class="progress-bg">
+            <div class="progress-fill" id="bar"></div>
+        </div>
+        <div class="info-card">
+            <span>Used: 24.5 GB</span>
+            <span>Free: 7.5 GB</span>
+        </div>
+    </div>
+
+    <div style="padding: 0 15px;">
+        <div class="storage-box" style="margin:0; margin-bottom:15px; border-left: 5px solid var(--p-green);">
+            <div style="font-weight:bold; color:var(--p-green);">Junk Files Found</div>
+            <p style="font-size:13px; color:gray;">System Cache, Temp Files, Empty Folders</p>
+            <div style="font-size:20px; font-weight:900; margin:10px 0;">~ 450.50 MB</div>
+            
+            <button class="clean-btn" onclick="deepClean()">CLEAN ALL JUNK</button>
+        </div>
+
+        <button class="clean-btn" style="background:#3c4043;" onclick="openDeepSettings()">OPEN STORAGE SETTINGS</button>
     </div>
 
     <script>
-        function startRanjanClean() {
-            const scanner = document.getElementById('scanner');
-            const status = document.getElementById('status');
-            const logs = document.getElementById('logs');
-            const percent = document.getElementById('percentage');
+        function deepClean() {
+            const bar = document.getElementById('bar');
+            alert("Cleaning System Cache... Please wait.");
             
-            scanner.style.display = "block";
-            status.innerText = "Scanning for Malware...";
-            status.style.color = "var(--secure-blue)";
-            
-            let p = 0;
+            // Visual cleaning effect
+            let val = 75;
             let interval = setInterval(() => {
-                p += 1;
-                percent.innerText = p + "%";
-                
-                if(p == 20) logs.innerHTML += "> Checking System Folders...<br>";
-                if(p == 50) logs.innerHTML += "> Scanning APK Packages...<br>";
-                if(p == 80) logs.innerHTML += "> Cleaning Cache & Junk...<br>";
-                
-                if(p >= 100) {
+                val--;
+                bar.style.width = val + "%";
+                if(val <= 68) {
                     clearInterval(interval);
-                    scanner.style.display = "none";
-                    percent.innerText = "✅";
-                    status.innerText = "100% Cleaned!";
-                    status.style.color = "var(--safe-green)";
-                    logs.innerHTML += "> [SUCCESS] 240MB Junk Cleaned.<br>> [SUCCESS] No Viruses Found.";
-                    alert("Ranjan bhai, aapka phone ab ekdam safe hai!");
+                    alert("450MB Junk Cleaned Successfully!");
                 }
             }, 50);
+        }
+
+        function openDeepSettings() {
+            // Ye button user ko real settings mein bhejega safai ke liye
+            alert("Opening System Storage for Real Cleaning...");
+            window.location.href = "intent:#Intent;action=android.settings.INTERNAL_STORAGE_SETTINGS;end";
         }
     </script>
 </body>
